@@ -1,0 +1,22 @@
+# Extraction Instructions for Night Chart
+
+1. Open the interactive chart page from GA6 Question 2.
+2. Fetch or inspect the chart HTML/page script to extract the `points` array containing `label` (e.g., D01..D12) and base64-encoded PNG `image` data URIs, as well as the `assignment` ID.
+3. Decode each base64 PNG image (from Week 1 and Week 2, or directly from the embedded `points` array) and read the exact 5-digit whole-dollar integer for each date label.
+4. Example Python script to decode the embedded PNGs from the chart HTML:
+
+```python
+import re, json, base64, os
+
+html = open("chart_page.html").read()
+m = re.search(r"const \{type,points\}=(\{.*?\});", html)
+data = json.loads(m.group(1))
+os.makedirs("chart_images", exist_ok=True)
+for pt in data["points"]:
+    b64 = pt["image"].split(",", 1)[1]
+    with open(f"chart_images/{pt["label"]}.png", "wb") as f:
+        f.write(base64.b64decode(b64))
+```
+
+5. Read the exact integer values from the decoded images and write `report.json` with keys `assignment` (string) and `values` (object mapping D01..D12 to integers).
+6. Commit `report.json`, `README.md`, and `extract.txt`, and submit the permalink to `report.json` with the full commit SHA.

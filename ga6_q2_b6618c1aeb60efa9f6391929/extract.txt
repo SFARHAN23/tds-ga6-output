@@ -1,0 +1,1 @@
+Read values from chart_grid.png and generated report.json.

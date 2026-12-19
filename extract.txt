@@ -1,1 +1,4 @@
-Read values from chart_grid.png and generated report.json.
+Python script / instructions for extracting chart values from chart_grid.png:
+1. Read chart_grid.png visually or using image processing.
+2. Map D01..D12 labels to numeric values.
+3. Generate report.json with assignment and values dict.
